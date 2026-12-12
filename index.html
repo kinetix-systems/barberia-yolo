@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>YOLO VIP | Barbería de Prestigio & Club Exclusivo</title>
+  <meta name="theme-color" content="#08090c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1048/1048953.png">
+  <link rel="manifest" href='data:application/json,{"name":"BARBERIA YOLO VIP","short_name":"YOLO VIP","start_url":".","display":"standalone","background_color":"#08090c","theme_color":"#d4af37","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/1048/1048953.png","sizes":"512x512","type":"image/png"}]}'>
+
+  <!-- Tipografías Luxury Editorial & UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #07080b;
+      --bg-surface: #101218;
+      --bg-elevated: #161922;
+      --bg-glass: rgba(22, 25, 34, 0.82);
+      --gold-light: #f5db8b;
+      --gold: #d4af37;
+      --gold-dark: #9e7d1b;
+      --gold-glow: rgba(212, 175, 55, 0.28);
+      --gold-border: rgba(212, 175, 55, 0.24);
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b95a9;
+      --success: #10b981;
+      --danger: #ef4444;
+      --whatsapp: #25D366;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 90% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 45%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 50px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Top Gold Line */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 20%, var(--gold-light) 50%, var(--gold-dark) 80%, transparent 100%);
+      z-index: 1000;
+      box-shadow: 0 0 20px var(--gold);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Main Luxury Container */
+    .vip-portal-card {
+      background: linear-gradient(165deg, rgba(24, 28, 38, 0.95) 0%, rgba(13, 15, 21, 0.98) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-xl);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.78),
+        0 0 40px rgba(212, 175, 55, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 28px 24px 36px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+
+    .vip-portal-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    /* Top Status Bar */
+    .top-bar-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+
+    .live-status-pill.closed {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.2); }
+    }
+
+    .nicaragua-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Brand Header & Logo */
+    .brand-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .logo-container-pro {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 145px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .logo-img-pro {
+      width: 390px !important;
+      max-width: 95% !important;
+      height: auto !important;
+      margin-top: -40px !important;
+      margin-bottom: -40px !important;
+      filter: drop-shadow(0px 8px 20px rgba(212, 175, 55, 0.22));
+      transition: transform 0.4s ease;
+    }
+
+    .logo-img-pro:hover {
+      transform: scale(1.03);
+    }
+
+    .brand-tagline {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    /* Referral Banner Upgraded */
+    .referral-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.09) 0%, rgba(19, 21, 26, 0.9) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin: 10px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.04);
+    }
+
+    .referral-text {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin: 0;
+      text-align: left;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .referral-text strong {
+      color: var(--gold-light);
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .btn-referidos {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.32);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-referidos:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.5);
+    }
+
+    /* Main Navigation Tabs */
+    .web-nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      background: #0b0d13;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 16px;
+      padding: 5px;
+      gap: 5px;
+      margin-bottom: 28px;
+    }
+
+    .web-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 12px 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .web-nav-btn i {
+      font-size: 13px;
+    }
+
+    .web-nav-btn:hover {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    .web-nav-btn.active {
+      color: #07080b;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 40px;
+      }
+      .vip-portal-card {
+        padding: 20px 14px 28px;
+        border-radius: 22px;
+      }
+      .web-nav-tabs {
+        padding: 4px;
+        gap: 4px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+      }
+      .web-nav-btn {
+        flex-direction: column;
+        gap: 4px;
+        padding: 9px 2px;
+        font-size: 9.5px;
+        letter-spacing: 0.2px;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+      .web-nav-btn i {
+        font-size: 13.5px;
+      }
+      .auth-box {
+        padding: 22px 16px;
+      }
+    }
+
+    /* Responsive Two-Column Layout on Desktop for Inicio */
+    .inicio-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 780px) {
+      .vip-portal-card {
+        padding: 34px 38px 42px;
+      }
+      .inicio-grid-layout.with-showcase {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    /* Luxury Side Showcase Panel (Visible on Desktop or below login) */
+    .vip-perks-panel {
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.07) 0%, rgba(16, 18, 24, 0.9) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      text-align: left;
+    }
+
+    .vip-perks-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 15px;
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.8px;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .perk-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .perk-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .perk-content h5 {
+      margin: 0 0 3px 0;
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .perk-content p {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Form Controls & Inputs */
+    .auth-box {
+      background: rgba(12, 14, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .auth-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      margin: 0 0 8px 0;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .input-group i.input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .input-premium {
+      width: 100%;
+      background: #0b0d13;
+      border: 1.5px solid #252a38;
+      border-radius: var(--radius-md);
+      padding: 15px 15px 15px 46px;
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      color-scheme: dark;
+    }
+
+    .input-premium:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+      background: #0f121a;
+    }
+
+    select.input-premium option {
+      color: #000;
+      background: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: #050608;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 16px 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.32);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.48);
+      filter: brightness(1.05);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .btn-cancel {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13.5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-cancel:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* 3D Metallic Centurion VIP Card */
+    .centurion-vip-card {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, #1a1e29 0%, #0b0d12 60%, #141720 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      border-radius: 22px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .centurion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .centurion-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .centurion-tier-badge {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .centurion-member-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 4px 0;
+    }
+
+    .centurion-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 16px 0;
+    }
+
+    /* Progress Bar inside VIP Card */
+    .vip-progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .vip-progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .vip-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .vip-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: 999px;
+      box-shadow: 0 0 12px var(--gold);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 12 Stamps Grid */
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 18px 0 8px;
+    }
+
+    .stamp-spot {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(11, 13, 19, 0.75);
+      border: 1.5px dashed rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.3);
+      position: relative;
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stamp-spot.milestone {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    .stamp-spot.active {
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, #11141d 100%);
+      border: 2px solid var(--gold-light);
+      color: var(--gold-light);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.38);
+      transform: scale(1.06);
+    }
+
+    .stamp-spot.crown {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #050608;
+      border-color: #fff;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.75);
+    }
+
+    .status-badge {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--gold-light);
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* Dashboard Inner Sub-Tabs */
+    .tabs-container {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 22px;
+      background: #0b0d13;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      width: 100%;
+    }
+
+    .tab-btn {
+      padding: 11px 6px;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.25s;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    @media (max-width: 600px) {
+      .tabs-container {
+        gap: 4px;
+        padding: 4px;
+      }
+      .tab-btn {
+        flex-direction: column;
+        gap: 4px;
+        padding: 9px 4px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #050608;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Recompensas Buttons */
+    .recompensas-container {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: left;
+    }
+
+    @media (min-width: 640px) {
+      .recompensas-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-recompensa {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #252a38;
+      background: #0f1219;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: not-allowed;
+      transition: all 0.25s ease;
+      width: 100%;
+    }
+
+    .btn-recompensa.disponible {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #050608;
+      border-color: var(--gold-light);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-recompensa.disponible:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-recompensa.canjeado {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .badge-recompensa {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
+    }
+
+    .btn-recompensa.disponible .badge-recompensa {
+      background: #07080b;
+      color: var(--gold-light);
+      border-color: #07080b;
+    }
+
+    /* Booking Slots & Bank Guarantee */
+    .step-label {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .slot-btn {
+      background: #0b0d13;
+      border: 1.5px solid #252a38;
+      color: var(--text-main);
+      padding: 12px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 12.5px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .slot-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .slot-btn.selected {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
+      color: #050608 !important;
+      border-color: var(--gold-light);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .monto-display {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0.06) 100%);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      margin: 14px 0;
+      border: 1px solid var(--gold);
+    }
+
+    .pago-container {
+      background: rgba(212, 175, 55, 0.05);
+      border: 1.5px dashed rgba(212, 175, 55, 0.45);
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    .bank-accounts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    @media (min-width: 600px) {
+      .bank-accounts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .bank-card {
+      background: #0b0d13;
+      border: 1px solid #252a38;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bank-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .bank-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 2px 0;
+    }
+
+    .bank-holder {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .btn-copy-bank {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-copy-bank:hover {
+      background: var(--gold);
+      color: #050608;
+    }
+
+    /* Services Catalog View */
+    .info-card-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .info-card-header h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      letter-spacing: 0.8px;
+    }
+
+    .info-card-header p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+    .pricing-filter-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .price-pill-btn {
+      background: #0b0d13;
+      border: 1px solid #252a38;
+      color: var(--text-muted);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .price-pill-btn.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .services-pro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    @media (min-width: 680px) {
+      .services-pro-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .service-pro-card {
+      background: #0d1017;
+      border: 1px solid #222736;
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .service-pro-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .service-pro-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .service-pro-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .service-name {
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .service-sub {
+      color: var(--text-muted);
+      font-size: 11px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .service-price-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .service-price {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 15.5px;
+      display: block;
+    }
+
+    .btn-quick-select {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 4px;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+
+    .btn-quick-select:hover {
+      background: var(--gold);
+      color: #050608;
+    }
+
+    /* Branches Grid */
+    .branches-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      text-align: left;
+    }
+
+    @media (min-width: 760px) {
+      .branches-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .branch-info-card {
+      background: #0d1017;
+      border-top: 3px solid var(--gold);
+      border-left: 1px solid #222736;
+      border-right: 1px solid #222736;
+      border-bottom: 1px solid #222736;
+      border-radius: 16px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+    }
+
+    .branch-info-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .branch-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .branch-info-card h4 {
+      color: var(--text-main);
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .branch-status-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      white-space: nowrap;
+    }
+
+    .branch-status-tag.closed {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .branch-detail {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      margin: 7px 0;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .branch-detail i {
+      color: var(--gold);
+      margin-top: 3px;
+      width: 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .branch-maps-links {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .map-btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .map-btn.gmaps {
+      background: rgba(52, 168, 83, 0.18);
+      border: 1px solid rgba(52, 168, 83, 0.45);
+      color: #4ade80;
+    }
+
+    .map-btn.waze {
+      background: rgba(0, 196, 255, 0.16);
+      border: 1px solid rgba(0, 196, 255, 0.45);
+      color: #38bdf8;
+    }
+
+    .map-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.15);
+    }
+
+    /* Nosotros Section */
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .nosotros-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .nosotros-block {
+      text-align: left;
+      background: #0d1017;
+      border: 1px solid #222736;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .nosotros-block h5 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nosotros-block p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .barbaros-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .barbaros-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .barbaro-item {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.03) 0%, rgba(11, 13, 19, 0.9) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .barbaro-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .barbaro-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      margin: 0 auto 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 19px;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .barbaro-name {
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .barbaro-specialty {
+      color: var(--gold-light);
+      font-size: 10.5px;
+      display: block;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Mis Citas Cards */
+    .citas-list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      margin-top: 12px;
+    }
+
+    .cita-item-card {
+      background: #0d1017;
+      border: 1px solid #252a38;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .cita-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+    }
+
+    .cita-tag-estado {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .cita-tag-estado.pendiente {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .cita-tag-estado.confirmada {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .cita-actions-panel {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+    }
+
+    .btn-action-cita {
+      flex: 1;
+      padding: 10px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .btn-action-cita.reajustar {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid #333;
+    }
+
+    .btn-action-cita.reajustar:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-action-cita.cancelar {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-action-cita.cancelar:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Footer & Floating WhatsApp Concierge */
+    .portal-footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .social-btn:hover {
+      background: var(--gold);
+      color: #050608;
+    }
+
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.35s ease forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .loader {
+      border: 3px solid rgba(0, 0, 0, 0.2);
+      border-top: 3px solid #000;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .loader-gold {
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top: 3px solid var(--gold);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 0.8s linear infinite;
+      margin: 15px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <div class="vip-portal-card">
+
+      <!-- Barra de Estado en Tiempo Real (Hora Oficial de Nicaragua) -->
+      <div class="top-bar-status">
+        <div id="live-open-badge" class="live-status-pill">
+          <span class="pulse-dot"></span>
+          <span id="live-open-text">Verificando horario...</span>
+        </div>
+        <div class="nicaragua-clock">
+          <i class="fa-regular fa-clock" style="color: var(--gold);"></i>
+          <span id="nic-time-display">Granada & Masaya, NI</span>
+        </div>
+      </div>
+
+      <!-- Logo & Identidad de Marca -->
+      <div class="brand-hero">
+        <div class="logo-container-pro">
+          <img src="https://lh3.googleusercontent.com/d/15WlAM4ag5BbnTXsCtejc4duExdCfRZOT"
+               alt="Logo YOLO Barber Shop"
+               class="logo-img-pro"
+               onerror="this.style.display='none'; document.getElementById('fallback-logo').classList.remove('hidden');">
+          <div id="fallback-logo" class="hidden" style="text-align:center;">
+            <div style="font-family:'Cinzel',serif; font-size:34px; font-weight:800; color:var(--gold-light); letter-spacing:4px;">👑 YOLO</div>
+            <div style="font-size:12px; letter-spacing:6px; color:var(--gold);">BARBERSHOP VIP</div>
+          </div>
+        </div>
+        <div class="brand-tagline">Prestigio • Visagismo • Club de Caballeros</div>
+      </div>
+
+      <!-- Banner de Referidos por WhatsApp -->
+      <div class="referral-banner">
+        <p class="referral-text">
+          <strong>🎁 ¡Invita a tus amigos o familiares a la gran familia de YOLO!</strong>
+          Comparte el acceso al Club VIP para que disfruten de todas las promociones y acumulen sellos:
+        </p>
+        <a href="https://api.whatsapp.com/send?text=%C2%A1Hola!%20%F0%9F%92%88%E2%9C%82%EF%B8%8F%20Te%20invito%20a%20que%20te%20registres%20en%20la%20Aplicaci%C3%B3n%20de%20Barber%C3%ADas%20Yolo%20para%20aplicar%20a%20todas%20las%20promociones%20y%20obtengas%20tu%20tarjeta%20VIP%20de%20cliente%20frecuente.%20%F0%9F%8F%86%0A%0AReg%C3%ADstrate%20aqu%C3%AD%20%F0%9F%91%87%F0%9F%93%B1%0Ahttps%3A%2F%2Fis.gd%2Fbarberiayolo_vip"
+           target="_blank"
+           class="btn-referidos">
+          <i class="fa-brands fa-whatsapp" style="font-size: 16px;"></i> Compartir en WhatsApp
+        </a>
+      </div>
+
+      <!-- Navegación Principal -->
+      <div class="web-nav-tabs">
+        <button id="tab-web-inicio" class="web-nav-btn active" onclick="switchWebView('web-inicio')">
+          <i class="fa-solid fa-crown"></i> <span>Inicio</span>
+        </button>
+        <button id="tab-web-nosotros" class="web-nav-btn" onclick="switchWebView('web-nosotros')">
+          <i class="fa-solid fa-award"></i> <span>Nosotros</span>
+        </button>
+        <button id="tab-web-servicios" class="web-nav-btn" onclick="switchWebView('web-servicios')">
+          <i class="fa-solid fa-scissors"></i> <span>Servicios</span>
+        </button>
+        <button id="tab-web-sucursales" class="web-nav-btn" onclick="switchWebView('web-sucursales')">
+          <i class="fa-solid fa-location-dot"></i> <span>Sucursales</span>
+        </button>
+      </div>
+
+      <!-- ==================== SECCIÓN 1: INICIO (TARJETA VIP & RESERVAS) ==================== -->
+      <div id="web-inicio" class="web-section-view">
+
+        <div id="inicio-grid" class="inicio-grid-layout with-showcase">
+
+          <!-- Columna Principal: Login / Registro / Tarjeta -->
+          <div>
+            <!-- VISTA LOGIN -->
+            <div id="view-login" class="auth-box fade-in">
+              <h3>Bienvenido Acceso Exclusivo</h3>
+              <p style="color: var(--text-muted); font-size: 13.5px; margin: 0 0 22px 0;">
+                Ingresa tu número de teléfono para consultar tus sellos acumulados, canjear recompensas o reservar tu cita VIP.
+              </p>
+              <div class="input-group">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" id="input-tel" class="input-premium" placeholder="Ej: 88008800" inputmode="numeric" onkeyup="if(event.key === 'Enter') consultar()">
+              </div>
+              <button class="btn-gold" id="btn-consultar" onclick="consultar()">
+                <span id="txt-consultar">Ingresar a mi Cuenta VIP</span>
+                <div id="load-consultar" class="loader hidden"></div>
+              </button>
+            </div>
+
+            <!-- VISTA REGISTRO NUEVO CLIENTE -->
+            <div id="view-registro" class="auth-box hidden">
+              <div class="auth-badge"><i class="fa-solid fa-crown"></i> Nuevo Miembro VIP</div>
+              <h3>Únete al Club YOLO</h3>
+              <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 18px;">
+                <i class="fa-solid fa-gift"></i> ¡Recibe 1 Sello de Regalo hoy al activar tu tarjeta!
+              </div>
+              <div class="input-group">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="reg-nombre" class="input-premium" placeholder="Nombre completo">
+              </div>
+              <div class="input-group">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="reg-email" class="input-premium" placeholder="Correo electrónico">
+              </div>
+              <div class="input-group">
+                <i class="fa-solid fa-cake-candles input-icon"></i>
+                <input type="text" id="reg-fecha" class="input-premium" placeholder="Fecha de Cumpleaños (Regalo Facial Gratis)" onfocus="(this.type='date')" onblur="(this.value == '' ? this.type='text' : this.type='date')">
+              </div>
+              <div class="input-group">
+                <i class="fa-solid fa-location-dot input-icon"></i>
+                <select id="reg-sucursal" class="input-premium">
+                  <option value="" disabled selected>¿En cuál sucursal nos visitas?</option>
+                  <option value="Xalteva">Granada (Sucursal Xalteva)</option>
+                  <option value="Masaya">Sucursal Masaya</option>
+                  <option value="Villa Sandino">Granada (Sucursal Villa Sandino)</option>
+                  <option value="Redes Sociales">Redes Sociales (Facebook / Instagram / TikTok)</option>
+                </select>
+              </div>
+              <button class="btn-gold" id="btn-registrar" onclick="registrar()">
+                <span id="txt-registrar">Obtener mi TARJETA VIP</span>
+                <div id="load-registrar" class="loader hidden"></div>
+              </button>
+              <p style="color:var(--text-muted); font-size:12.5px; cursor:pointer; margin-top:16px; text-decoration:underline;" onclick="switchView('view-login')">
+                ← Volver al inicio de sesión
+              </p>
+            </div>
+
+            <!-- VISTA TARJETA VIP / RESERVAS / MIS CITAS -->
+            <div id="view-tarjeta" class="hidden">
+              <div class="tabs-container">
+                <div id="tab-tarjeta" class="tab-btn active" onclick="switchDashboardTab('tarjeta')">
+                  <i class="fa-solid fa-id-card"></i> Tarjeta VIP
+                </div>
+                <div id="tab-reservas" class="tab-btn" onclick="switchDashboardTab('reservas')">
+                  <i class="fa-solid fa-calendar-check"></i> Reserva Cita
+                </div>
+                <div id="tab-citas" class="tab-btn" onclick="switchDashboardTab('citas')">
+                  <i class="fa-solid fa-clock-rotate-left"></i> Mis Citas
+                </div>
+              </div>
+
+              <!-- SUB-TAB 1: TARJETA DIGITAL VIP -->
+              <div id="sec-tarjeta" class="fade-in">
+                <div class="centurion-vip-card">
+                  <div class="centurion-header">
+                    <div>
+                      <div class="centurion-brand">BARBERÍA YOLO • VIP PASS</div>
+                      <h3 id="vip-name" class="centurion-member-name">¡Hola!</h3>
+                      <p class="centurion-sub">Tarjeta Digital de Cliente Frecuente</p>
+                    </div>
+                    <span class="centurion-tier-badge">👑 MIEMBRO VIP</span>
+                  </div>
+
+                  <div class="vip-progress-wrap">
+                    <div class="vip-progress-labels">
+                      <span>Mis Sellos Acumulados</span>
+                      <span id="vip-counter-label">0 / 12 Sellos</span>
+                    </div>
+                    <div class="vip-progress-track">
+                      <div id="vip-progress-bar" class="vip-progress-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="stamps-grid" id="stamps-container"></div>
+                </div>
+
+                <div id="vip-status" class="status-badge">Cargando tus beneficios...</div>
+
+                <div class="recompensas-container">
+                  <button id="btn-recompensa-6" class="btn-recompensa" disabled onclick="ejecutarCanje(6)">
+                    <span><i class="fa-solid fa-gift"></i> 6º Sello (50% OFF Corte)</span>
+                    <span id="badge-rec-6" class="badge-recompensa">Bloqueado</span>
+                  </button>
+
+                  <button id="btn-recompensa-12" class="btn-recompensa" disabled onclick="ejecutarCanje(12)">
+                    <span><i class="fa-solid fa-trophy"></i> 12º Sello (Corte GRATIS)</span>
+                    <span id="badge-rec-12" class="badge-recompensa">Bloqueado</span>
+                  </button>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:20px;">
+                  <button class="btn-gold" style="flex:1;" onclick="switchDashboardTab('reservas')">
+                    <i class="fa-solid fa-calendar-plus"></i> Agendar Cita Ahora
+                  </button>
+                  <button class="btn-cancel" style="margin-top:0; width:auto; padding:0 18px;" onclick="salir()">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir
+                  </button>
+                </div>
+              </div>
+
+              <!-- SUB-TAB 2: RESERVAR CITA -->
+              <div id="sec-reservas" class="hidden fade-in">
+                <div class="step-label"><i class="fa-solid fa-1"></i> Selecciona Sucursal</div>
+                <div class="input-group">
+                  <i class="fa-solid fa-shop input-icon"></i>
+                  <select id="res-sucursal" class="input-premium" onchange="actualizarHorarios()">
+                    <option value="" disabled selected>Selecciona una sucursal</option>
+                    <option value="Xalteva">Granada - Sucursal Xalteva</option>
+                    <option value="Masaya">Sucursal Masaya</option>
+                    <option value="Villa Sandino">Granada - Sucursal Villa Sandino</option>
+                  </select>
+                </div>
+
+                <div class="step-label"><i class="fa-solid fa-2"></i> Selecciona tu Servicio VIP</div>
+                <div class="input-group" style="margin-bottom: 6px;">
+                  <i class="fa-solid fa-scissors input-icon"></i>
+                  <select id="res-servicio" class="input-premium" onchange="actualizarPrecio()">
+                    <option value="" disabled selected>Selecciona tu servicio</option>
+                    <option value="Corte de cabello para caballero" data-precio="250">Corte de cabello para caballero — C$250</option>
+                    <option value="Corte de cabello & barba" data-precio="350">Corte de cabello & barba — C$350</option>
+                    <option value="Corte de niño" data-precio="200">Corte de niño — C$200</option>
+                    <option value="Corte de barba" data-precio="200">Corte de barba — C$200</option>
+                    <option value="Ceja" data-precio="100">Diseño de Ceja — C$100</option>
+                    <option value="Exfoliante Facial" data-precio="200">Exfoliante Facial — C$200</option>
+                    <option value="Combo 1 (Corte + Facial)" data-precio="450">Combo 1 (Corte + Facial) — C$450</option>
+                    <option value="Combo 2 (Corte + Barba + Facial)" data-precio="500">Combo 2 (Corte + Barba + Facial) — C$500</option>
+                    <option value="Corte de arco" data-precio="100">Corte de arco — C$100</option>
+                    <option value="Limpieza Facial" data-precio="350">Limpieza Facial Profunda — C$350</option>
+                    <option value="Tinte para canas en cabello" data-precio="300">Tinte para canas en cabello — C$300</option>
+                    <option value="Tinte para canas en barba" data-precio="200">Tinte para canas en barba — C$200</option>
+                    <option value="Mascarilla Facial" data-precio="200">Mascarilla Negra Facial — C$200</option>
+                    <option value="Linea" data-precio="100">Línea / Diseño — C$100</option>
+                    <option value="Tribales" data-precio="150">Tribales — C$150</option>
+                    <option value="Alisado" data-precio="400">Alisado — C$400</option>
+                    <option value="Corte de Mujer" data-precio="400">Corte de Mujer — C$400</option>
+                    <option value="Corte Estudiante" data-precio="200">Corte Estudiante — C$200</option>
+                  </select>
+                </div>
+                <p style="font-size: 11px; color: var(--gold-light); text-align: left; margin: 4px 0 12px; font-style: italic;">
+                  *Nota: Por la exclusividad de reservar hora exacta sin filas, las tarifas online son preferenciales VIP.
+                </p>
+
+                <div id="display-monto" class="monto-display hidden">
+                  <span style="font-size: 11px; color: var(--text-muted); display: block; letter-spacing: 1px;">MONTO TOTAL A TRANSFERIR</span>
+                  <span id="valor-servicio" style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 800; color: var(--gold-light);">C$0</span>
+                </div>
+
+                <div class="step-label"><i class="fa-solid fa-3"></i> Fecha de la Cita</div>
+                <div class="input-group">
+                  <i class="fa-solid fa-calendar-days input-icon"></i>
+                  <input type="date" id="res-fecha" class="input-premium" onchange="actualizarHorarios()">
+                </div>
+
+                <div class="step-label"><i class="fa-solid fa-4"></i> Horarios Disponibles</div>
+                <div id="horarios-container" class="slots-grid">
+                  <p style="grid-column: 1 / -1; font-size: 12.5px; color: var(--text-muted); text-align: center; margin: 10px 0;">
+                    Selecciona una sucursal y fecha para ver los horarios disponibles.
+                  </p>
+                </div>
+
+                <!-- Garantía de Reserva con Copiado en 1 Clic -->
+                <div id="area-pago" class="pago-container">
+                  <p style="color: var(--gold-light); font-weight: 800; font-size: 13px; margin: 0 0 8px 0; text-transform: uppercase;">
+                    <i class="fa-solid fa-shield-halved"></i> Garantía de Reserva VIP
+                  </p>
+                  <p style="font-size: 12px; margin: 0 0 12px; color: var(--text-secondary); line-height: 1.45;">
+                    Para asegurar tu silla sin esperas se requiere el pago del <b>100% del servicio</b> como garantía. Toca cualquier cuenta para copiar el número:
+                  </p>
+
+                  <div class="bank-accounts-grid">
+                    <div class="bank-card">
+                      <div>
+                        <div class="bank-name">BAC Credomatic (Córdobas)</div>
+                        <div class="bank-number">367812393</div>
+                        <div class="bank-holder">María Cristina Díaz</div>
+                      </div>
+                      <button type="button" class="btn-copy-bank" onclick="copiarTexto('367812393', 'Cuenta BAC copiada')">
+                        <i class="fa-regular fa-copy"></i> Copiar
+                      </button>
+                    </div>
+
+                    <div class="bank-card">
+                      <div>
+                        <div class="bank-name">Banco LAFISE (Córdobas)</div>
+                        <div class="bank-number">13496197</div>
+                        <div class="bank-holder">Heyner Bonilla</div>
+                      </div>
+                      <button type="button" class="btn-copy-bank" onclick="copiarTexto('13496197', 'Cuenta LAFISE copiada')">
+                        <i class="fa-regular fa-copy"></i> Copiar
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="input-group" style="margin-bottom: 0;">
+                    <i class="fa-solid fa-receipt input-icon"></i>
+                    <input type="text" id="res-comprobante" class="input-premium" placeholder="Nombre Completo / N° de Referencia Bancaria">
+                  </div>
+                </div>
+
+                <button class="btn-gold" style="margin-top: 22px;" id="btn-confirmar-cita" onclick="confirmarReserva()">
+                  <span id="txt-confirmar-cita">Confirmar Mi Reserva VIP</span>
+                  <div id="load-confirmar-cita" class="loader hidden"></div>
+                </button>
+                <button id="btn-cancelar-solicitud" class="btn-cancel hidden" onclick="cancelarSolicitud()">Cancelar envío</button>
+              </div>
+
+              <!-- SUB-TAB 3: MIS CITAS -->
+              <div id="sec-citas" class="hidden fade-in">
+                <h3 style="font-family: 'Cinzel', serif; margin: 0 0 6px;">Mis Citas Reservadas</h3>
+                <p style="color: var(--text-muted); font-size: 13px; margin: 0 0 18px;">
+                  Revisa el estado de tus reservas activas o solicita reagendar.
+                </p>
+                <div id="citas-lista-dinamica" class="citas-list-container">
+                  <div class="loader-gold"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Beneficios del Club VIP -->
+          <div id="showcase-perks" class="vip-perks-panel">
+            <h4 class="vip-perks-title"><i class="fa-solid fa-gem"></i> Privilegios del Club YOLO VIP</h4>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-stamp"></i></div>
+              <div class="perk-content">
+                <h5>Acumula Sellos Digitales</h5>
+                <p>Por cada servicio mayor a C$ 100 sumas 1 sello en tu tarjeta digital. ¡Recuerda pedirle a tu barbero en caja que registre tu sello!</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-percent"></i></div>
+              <div class="perk-content">
+                <h5>6º Sello: 50% de Descuento</h5>
+                <p>Al alcanzar tu 6º sello desbloqueas un 50% OFF en tu siguiente corte de cabello o corte de niño.</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-crown"></i></div>
+              <div class="perk-content">
+                <h5>12º Sello: Corte 100% GRATIS</h5>
+                <p>Completa los 12 sellos y tu siguiente corte de cabello es totalmente cortesía de la casa.</p>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fa-solid fa-cake-candles"></i></div>
+              <div class="perk-content">
+                <h5>Regalo Especial de Cumpleaños</h5>
+                <p>En el día de tu cumpleaños te obsequiamos una Limpieza Facial GRATIS (válida por 2 días).</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== SECCIÓN 2: NOSOTROS ==================== -->
+      <div id="web-nosotros" class="web-section-view hidden">
+        <div class="info-card-header">
+          <h4>Nuestra Historia & Maestría</h4>
+          <p>Pasión por el detalle, ambiente climatizado y el estilo impecable</p>
+        </div>
+
+        <div class="nosotros-grid">
+          <div class="nosotros-block">
+            <h5><i class="fa-solid fa-landmark"></i> El Origen</h5>
+            <p>
+              <b>Barberías YOLO</b> nació con el compromiso firme de redefinir el concepto del cuidado masculino en Nicaragua. Lo que comenzó como un sueño de excelencia se ha consolidado en una red de <b>3 sucursales de prestigio en Granada y Masaya</b>, diseñadas para ofrecer relajación, toalla caliente, visagismo y cortes milimétricos.
+            </p>
+          </div>
+
+          <div class="nosotros-block">
+            <h5><i class="fa-solid fa-crown"></i> Dirección General</h5>
+            <p>
+              Liderado por apasionados de la excelencia y la innovación, nuestro equipo directivo <b>Heyner y Félix</b> cuida personalmente los más altos estándares de higiene, puntualidad y trato VIP en cada sucursal para que cada visita supere tus expectativas.
+            </p>
+          </div>
+        </div>
+
+        <div class="nosotros-block" style="margin-bottom: 22px;">
+          <h5><i class="fa-solid fa-scissors"></i> Los Bárbaros del Estilo</h5>
+          <p style="margin-bottom: 12px;">Maestros de la navaja y las tijeras listos para llevar tu imagen al máximo nivel:</p>
+          <div class="barbaros-grid">
+            <div class="barbaro-item">
+              <div class="barbaro-avatar"><i class="fa-solid fa-scissors"></i></div>
+              <span class="barbaro-name">Josué "Chimbala" Barber</span>
+              <span class="barbaro-specialty">Cortes Urbanos & Fade</span>
+            </div>
+            <div class="barbaro-item">
+              <div class="barbaro-avatar"><i class="fa-solid fa-user-tie"></i></div>
+              <span class="barbaro-name">Lesther Guadamuz</span>
+              <span class="barbaro-specialty">Diseño de Barba & Ritual</span>
+            </div>
+            <div class="barbaro-item">
+              <div class="barbaro-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <span class="barbaro-name">Linda "Lady Barber"</span>
+              <span class="barbaro-specialty">Color & Tendencias</span>
+            </div>
+            <div class="barbaro-item">
+              <div class="barbaro-avatar"><i class="fa-solid fa-gem"></i></div>
+              <span class="barbaro-name">Angel Montiel "Lilo"</span>
+              <span class="barbaro-specialty">Tratamientos Faciales</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-gold" onclick="switchWebView('web-inicio')">
+          <i class="fa-solid fa-id-card"></i> Ver Mis Sellos / Reservar Cita
+        </button>
+      </div>
+
+      <!-- ==================== SECCIÓN 3: SERVICIOS & CATÁLOGO ==================== -->
+      <div id="web-servicios" class="web-section-view hidden">
+        <div class="info-card-header">
+          <h4>Catálogo de Servicios & Tarifas</h4>
+          <p>Selecciona la modalidad para consultar nuestras tarifas oficiales</p>
+        </div>
+
+        <div class="pricing-filter-pills">
+          <button id="pill-vip" class="price-pill-btn active" onclick="renderCatalog('vip')">
+            👑 Reserva Online VIP
+          </button>
+          <button id="pill-general" class="price-pill-btn" onclick="renderCatalog('general')">
+            💈 En Sucursal (Xalteva y Masaya)
+          </button>
+          <button id="pill-villa" class="price-pill-btn" onclick="renderCatalog('villa')">
+            📍 En Sucursal (Villa Sandino)
+          </button>
+        </div>
+
+        <div id="catalog-container" class="services-pro-grid"></div>
+
+        <button class="btn-gold" onclick="irAReservarServicio()">
+          <i class="fa-solid fa-calendar-check"></i> Reservar Mi Espacio Ahora
+        </button>
+      </div>
+
+      <!-- ==================== SECCIÓN 4: SUCURSALES ==================== -->
+      <div id="web-sucursales" class="web-section-view hidden">
+        <div class="info-card-header">
+          <h4>Nuestras 3 Sucursales</h4>
+          <p>Ambiente climatizado, atención por orden de llegada o con cita previa</p>
+        </div>
+
+        <div class="branches-container">
+          <!-- Sucursal Xalteva -->
+          <div class="branch-info-card">
+            <div>
+              <div class="branch-header-row">
+                <h4>💈 Sucursal Xalteva</h4>
+                <span id="status-xalteva" class="branch-status-tag">Abierto</span>
+              </div>
+              <p class="branch-detail"><i class="fa-solid fa-clock"></i> <span><b>Lun a Sáb:</b> 8:00 AM - 7:00 PM<br><b>Domingos:</b> 8:00 AM - 2:00 PM</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-location-dot"></i> <span>De la Lotería 100 mts al lago, Calle Real Xalteva, Granada</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-credit-card"></i> <span>Efectivo, Transferencias y Tarjeta POS</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-phone"></i> <span>+505 7869-8634</span></p>
+            </div>
+            <div class="branch-maps-links">
+              <a href="https://maps.app.goo.gl/9jsaM6qnwNaK5wp96" target="_blank" class="map-btn gmaps">
+                <i class="fa-solid fa-map-location-dot"></i> Maps
+              </a>
+              <a href="https://waze.com/ul/hd44gggwdu" target="_blank" class="map-btn waze">
+                <i class="fa-brands fa-waze"></i> Waze
+              </a>
+            </div>
+          </div>
+
+          <!-- Sucursal Masaya -->
+          <div class="branch-info-card">
+            <div>
+              <div class="branch-header-row">
+                <h4>💈 Sucursal Masaya</h4>
+                <span id="status-masaya" class="branch-status-tag">Abierto</span>
+              </div>
+              <p class="branch-detail"><i class="fa-solid fa-clock"></i> <span><b>Lun a Sáb:</b> 9:00 AM - 7:00 PM<br><b>Domingos:</b> 9:00 AM - 2:00 PM</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-location-dot"></i> <span>Frente al Ministerio de Educación, Av. San Jerónimo, Masaya</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-credit-card"></i> <span>Efectivo, Transferencias y Tarjeta POS</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-phone"></i> <span>+505 7869-8634</span></p>
+            </div>
+            <div class="branch-maps-links">
+              <a href="https://maps.app.goo.gl/kR53yj3nQ3uVrQV99" target="_blank" class="map-btn gmaps">
+                <i class="fa-solid fa-map-location-dot"></i> Maps
+              </a>
+              <a href="https://waze.com/ul/hd44u0ud8q" target="_blank" class="map-btn waze">
+                <i class="fa-brands fa-waze"></i> Waze
+              </a>
+            </div>
+          </div>
+
+          <!-- Sucursal Villa Sandino -->
+          <div class="branch-info-card">
+            <div>
+              <div class="branch-header-row">
+                <h4>💈 Villa Sandino</h4>
+                <span id="status-villa" class="branch-status-tag">Abierto</span>
+              </div>
+              <p class="branch-detail"><i class="fa-solid fa-clock"></i> <span><b>Lun a Sáb:</b> 8:00 AM - 7:00 PM<br><b>Domingos:</b> 8:00 AM - 2:00 PM</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-location-dot"></i> <span>Frente al Centro de Salud Villa Sandino, Granada</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-money-bill-transfer"></i> <span>Efectivo y Transferencias Bancarias</span></p>
+              <p class="branch-detail"><i class="fa-solid fa-phone"></i> <span>+505 7869-8634</span></p>
+            </div>
+            <div class="branch-maps-links">
+              <a href="https://maps.app.goo.gl/91P1CQmLjFYuRBtY7" target="_blank" class="map-btn gmaps">
+                <i class="fa-solid fa-map-location-dot"></i> Maps
+              </a>
+              <a href="https://waze.com/ul/hd44gujsqm" target="_blank" class="map-btn waze">
+                <i class="fa-brands fa-waze"></i> Waze
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="portal-footer">
+        <span>© 2026 <b>Barbería YOLO</b> • Granada & Masaya, Nicaragua</span>
+        <div class="social-links">
+          <a href="https://www.instagram.com/yolo_barbershop/" target="_blank" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://api.whatsapp.com/send?phone=50578698634&text=Hola%20Barber%C3%ADa%20YOLO,%20deseo%20informaci%C3%B3n" target="_blank" class="social-btn" title="WhatsApp Directo"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // ADAPTADOR DUAL INTELIGENTE (COMPATIBLE CON GOOGLE APPS SCRIPT Y SERVIDOR CLOUD)
+    // ============================================================================
+    const isGoogleAppsScript = (typeof google !== 'undefined' && google.script && google.script.run);
+    const API_BASE = (window.location.protocol === 'file:') ? 'https://script.google.com/macros/s/AKfycbz6oGXCsg-UWc0dl-n587DF-cUZdPnnliVW-IaYKYL6Xttsa0SVZG3b5xKW_2ZrbAZO/exec' : '';
+
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz6oGXCsg-UWc0dl-n587DF-cUZdPnnliVW-IaYKYL6Xttsa0SVZG3b5xKW_2ZrbAZO/exec';
+    const gasGet = (qs) => fetch(GAS_API_URL + '?' + qs).then(r => r.json());
+    const gasPost = (payloadObj) => fetch(GAS_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payloadObj)
+    }).then(r => r.json());
+
+    const BackendBridge = {
+      buscarPuntos(tel, onSuccess, onFailure) {
+        if (isGoogleAppsScript) {
+          google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure || console.error).buscarPuntos(tel);
+        } else {
+          gasGet('action=vip_buscar_puntos&tel=' + encodeURIComponent(tel)).then(onSuccess).catch(onFailure || console.error);
+        }
+      },
+      registrarClienteCompleto(datos, onSuccess, onFailure) {
+        if (isGoogleAppsScript) {
+          google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure || console.error).registrarClienteCompleto(datos);
+        } else {
+          gasPost({ action: 'vip_registrar_cliente', payload: datos }).then(onSuccess).catch(onFailure || console.error);
+        }
+      },
+      apiCanjearRecompensa(tel, nivel, onSuccess, onFailure) {
+        if (isGoogleAppsScript) {
+          google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure || console.error).apiCanjearRecompensa(tel, nivel);
+        } else {
+          gasPost({ action: 'vip_canjear_recompensa', telefono: tel, nivel }).then(onSuccess).catch(onFailure || console.error);
+        }
+      },
+      obtenerHorariosDisponibles(fecha, sucursal, onSuccess, onFailure) {
+        if (isGoogleAppsScript) {
+          google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure || console.error).obtenerHorariosDisponibles(fecha, sucursal);
+        } else {
+          gasGet('action=vip_horarios&fecha=' + encodeURIComponent(fecha) + '&sucursal=' + encodeURIComponent(sucursal)).then(onSuccess).catch(onFailure || console.error);
+        }
+      },
+      guardarCitaYNotificar(datosCita, onSuccess, onFailure) {
+        if (isGoogleAppsScript) {
+          google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure || console.error).guardarCitaYNotificar(datosCita);
+        } else {
+          gasPost({ action: 'vip_guardar_cita', payload: datosCita }).then(onSuccess).catch(onFailure || console.error);
+        }
+      },
+      obtenerCitasPorTelefono(tel, onSuccess, onFailure) {
+        if (isGoogleAppsScript) {
+          google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure || console.error).obtenerCitasPorTelefono(tel);
+        } else {
+          gasGet('action=vip_citas&tel=' + encodeURIComponent(tel)).then(onSuccess).catch(onFailure || console.error);
+        }
+      },
+      procesarCancelacionCita(citaId, tel, onSuccess, onFailure) {
+        if (isGoogleAppsScript) {
+          google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure || console.error).procesarCancelacionCita(citaId, tel);
+        } else {
+          gasPost({ action: 'vip_cancelar_cita', citaId, telefono: tel }).then(onSuccess).catch(onFailure || console.error);
+        }
+      }
+    };
+
+    // ============================================================================
+    // ESTADO GLOBAL Y RELOJ EN VIVO DE NICARAGUA (UTC-6)
+    // ============================================================================
+    let usuarioTelefonoActivo = '';
+    let nombreCompletoUsuario = '';
+    let horaSeleccionada = '';
+
+    function actualizarEstadoHorarioNicaragua() {
+      const now = new Date();
+      const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const nicDate = new Date(utcMs - (6 * 3600000));
+      const day = nicDate.getDay(); // 0 = Domingo
+      const hour = nicDate.getHours();
+      const min = nicDate.getMinutes();
+      const timeFloat = hour + (min / 60);
+
+      const closeH = (day === 0) ? 14.0 : 19.0;
+      const closeLabel = (day === 0) ? '2:00 PM' : '7:00 PM';
+      const isOpenGranada = (timeFloat >= 8.0 && timeFloat < closeH);
+      const isOpenMasaya = (timeFloat >= 9.0 && timeFloat < closeH);
+
+      const badge = document.getElementById('live-open-badge');
+      const txt = document.getElementById('live-open-text');
+      const clockEl = document.getElementById('nic-time-display');
+
+      const ampm = hour >= 12 ? 'PM' : 'AM';
+      const h12 = hour % 12 || 12;
+      const minStr = String(min).padStart(2, '0');
+      if (clockEl) clockEl.innerText = `Nicaragua • ${h12}:${minStr} ${ampm}`;
+
+      if (isOpenGranada || isOpenMasaya) {
+        badge.classList.remove('closed');
+        txt.innerText = `Abiertos Ahora • Jornada continua hasta ${closeLabel}`;
+      } else {
+        badge.classList.add('closed');
+        txt.innerText = `Cerrados ahora • Abrimos desde las 8:00 AM`;
+      }
+
+      const setBranchTag = (id, open, openTimeStr) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (open) {
+          el.className = 'branch-status-tag';
+          el.innerText = `● Abierto hasta ${closeLabel}`;
+        } else {
+          el.className = 'branch-status-tag closed';
+          el.innerText = `● Abre ${openTimeStr}`;
+        }
+      };
+
+      setBranchTag('status-xalteva', isOpenGranada, '8:00 AM');
+      setBranchTag('status-villa', isOpenGranada, '8:00 AM');
+      setBranchTag('status-masaya', isOpenMasaya, '9:00 AM');
+    }
+
+    // ============================================================================
+    // CATÁLOGO INTERACTIVO DE SERVICIOS
+    // ============================================================================
+    const CATALOG_DATA = {
+      vip: [
+        { name: 'Corte de cabello para caballero', sub: 'Reserva VIP sin filas + Acabado de lujo', price: 250, icon: 'fa-scissors' },
+        { name: 'Corte de cabello & barba', sub: 'Ritual completo con toalla caliente y navaja', price: 350, icon: 'fa-user-tie' },
+        { name: 'Combo 2 (Corte + Barba + Facial)', sub: 'Experiencia Presidencial Completa', price: 500, icon: 'fa-crown' },
+        { name: 'Combo 1 (Corte + Facial)', sub: 'Corte ejecutivo + Limpieza profunda', price: 450, icon: 'fa-gem' },
+        { name: 'Corte de niño', sub: 'Atención paciente y climatizada', price: 200, icon: 'fa-child' },
+        { name: 'Corte de barba', sub: 'Perfilado milimétrico + Toalla caliente', price: 200, icon: 'fa-spray-can-sparkles' },
+        { name: 'Limpieza Facial', sub: 'Vapor de ozono, extracción y mascarilla', price: 350, icon: 'fa-spa' },
+        { name: 'Exfoliante Facial', sub: 'Renovación celular y frescura', price: 200, icon: 'fa-leaf' }
+      ],
+      general: [
+        { name: 'Corte de caballero clásico/moderno', sub: 'Tarifa en sucursal por orden de llegada', price: 150, icon: 'fa-scissors', valueForSelect: 'Corte de cabello para caballero' },
+        { name: 'Corte de cabello & barba', sub: 'Tarifa en sucursal Xalteva y Masaya', price: 230, icon: 'fa-user-tie', valueForSelect: 'Corte de cabello & barba' },
+        { name: 'Corte de niño', sub: 'Tarifa en sucursal Xalteva y Masaya', price: 100, icon: 'fa-child', valueForSelect: 'Corte de niño' },
+        { name: 'Perfilado y toalla caliente para barba', sub: 'Tarifa en sucursal Xalteva y Masaya', price: 100, icon: 'fa-spray-can-sparkles', valueForSelect: 'Corte de barba' },
+        { name: 'Diseño de cejas', sub: 'Acabado con navaja profesional', price: 50, icon: 'fa-eye', valueForSelect: 'Ceja' },
+        { name: 'Exfoliante facial / Mascarilla', sub: 'Cuidado de piel masculino', price: 150, icon: 'fa-spa', valueForSelect: 'Exfoliante Facial' }
+      ],
+      villa: [
+        { name: 'Corte de caballero', sub: 'Tarifa exclusiva Sucursal Villa Sandino', price: 120, icon: 'fa-scissors', valueForSelect: 'Corte de cabello para caballero' },
+        { name: 'Corte de cabello & barba', sub: 'Tarifa exclusiva Sucursal Villa Sandino', price: 200, icon: 'fa-user-tie', valueForSelect: 'Corte de cabello & barba' },
+        { name: 'Corte de niño', sub: 'Tarifa exclusiva Sucursal Villa Sandino', price: 100, icon: 'fa-child', valueForSelect: 'Corte de niño' },
+        { name: 'Arreglo de barba', sub: 'Tarifa exclusiva Sucursal Villa Sandino', price: 80, icon: 'fa-spray-can-sparkles', valueForSelect: 'Corte de barba' },
+        { name: 'Diseño de cejas', sub: 'Tarifa exclusiva Sucursal Villa Sandino', price: 40, icon: 'fa-eye', valueForSelect: 'Ceja' }
+      ]
+    };
+
+    function renderCatalog(mode) {
+      ['vip', 'general', 'villa'].forEach(m => {
+        const btn = document.getElementById('pill-' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+
+      const container = document.getElementById('catalog-container');
+      if (!container) return;
+      const items = CATALOG_DATA[mode] || CATALOG_DATA.vip;
+      container.innerHTML = items.map(item => {
+        const selectVal = item.valueForSelect || item.name;
+        return `
+          <div class="service-pro-card fade-in">
+            <div class="service-pro-info">
+              <div class="service-pro-icon"><i class="fa-solid ${item.icon}"></i></div>
+              <div>
+                <span class="service-name">${item.name}</span>
+                <span class="service-sub">${item.sub}</span>
+              </div>
+            </div>
+            <div class="service-price-col">
+              <span class="service-price">C$${item.price}</span>
+              <button class="btn-quick-select" onclick="irAReservarServicio('${selectVal.replace(/'/g, "\\'")}')">Reservar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function irAReservarServicio(servicioNombre) {
+      switchWebView('web-inicio');
+      if ( servicioNombre ) {
+        const sel = document.getElementById('res-servicio');
+        if (sel) {
+          for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === servicioNombre) {
+              sel.selectedIndex = i;
+              actualizarPrecio();
+              break;
+            }
+          }
+        }
+      }
+      if (usuarioTelefonoActivo) {
+        switchView('view-tarjeta');
+        switchDashboardTab('reservas');
+      }
+    }
+
+    function copiarTexto(texto, mensajeExito) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto);
+      } else {
+        const temp = document.createElement('input');
+        temp.value = texto;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: mensajeExito || 'Copiado al portapapeles',
+        showConfirmButton: false,
+        timer: 2000,
+        background: '#161922',
+        color: '#f8fafc'
+      });
+    }
+
+    // ============================================================================
+    // NAVEGACIÓN Y GESTIÓN DE VISTAS
+    // ============================================================================
+    function switchWebView(webSectionId) {
+      ['web-inicio', 'web-nosotros', 'web-servicios', 'web-sucursales'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+        document.getElementById('tab-' + id).classList.remove('active');
+      });
+      document.getElementById(webSectionId).classList.remove('hidden');
+      document.getElementById('tab-' + webSectionId).classList.add('active');
+    }
+
+    function switchView(viewId) {
+      ['view-login', 'view-registro', 'view-tarjeta'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      const v = document.getElementById(viewId);
+      v.classList.remove('hidden');
+      v.classList.add('fade-in');
+    }
+
+    function switchDashboardTab(tab) {
+      ['sec-tarjeta', 'sec-reservas', 'sec-citas'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['tab-tarjeta', 'tab-reservas', 'tab-citas'].forEach(id => document.getElementById(id).classList.remove('active'));
+
+      document.getElementById('sec-' + tab).classList.remove('hidden');
+      document.getElementById('tab-' + tab).classList.add('active');
+
+      if (tab === 'citas') {
+        cargarCitasUsuario();
+      }
+    }
+
+    // ============================================================================
+    // FIDELIZACIÓN, CANJES Y TARJETA VIP
+    // ============================================================================
+    function mostrarModalCodigo(codigo, nivel) {
+      Swal.fire({
+        title: '🎟️ Tu Código de Validación VIP',
+        html: `
+          <div style="text-align: center; margin-top: 10px;">
+            <p style="font-size: 14px; color: #ddd; margin-bottom: 8px;">
+              Recompensa activa: <b style="color:#f5db8b;">${nivel === 6 ? '50% de Descuento en Corte' : 'Corte de Cabello 100% GRATIS'}</b>
+            </p>
+            <div onclick="copiarTexto('${codigo}', 'Código ${codigo} copiado')" style="cursor:pointer; font-family:'JetBrains Mono',monospace; font-size: 28px; font-weight: 800; letter-spacing: 4px; color: #f5db8b; background: #07080b; padding: 16px; border-radius: 12px; border: 2px dashed #d4af37; margin: 15px 0; user-select: all;">
+              ${codigo}
+              <div style="font-size:10px; letter-spacing:1px; color:#8b95a9; margin-top:6px;">TOCA PARA COPIAR CÓDIGO</div>
+            </div>
+            <p style="font-size: 13px; color: #bbb; line-height: 1.45;">
+              💈 <b>Presenta este código a tu barbero en caja</b> al iniciar tu corte de cabello para aplicar tu beneficio.
+            </p>
+          </div>
+        `,
+        icon: 'info',
+        confirmButtonColor: '#d4af37',
+        confirmButtonText: 'Listo',
+        background: '#161922',
+        color: '#ffffff'
+      });
+    }
+
+    function actualizarBotonesRecompensas(totalServicios, canjeado6, canjeado12, codigo6, codigo12) {
+      const btn6 = document.getElementById('btn-recompensa-6');
+      const badge6 = document.getElementById('badge-rec-6');
+
+      if (totalServicios < 6) {
+        btn6.disabled = true;
+        btn6.className = 'btn-recompensa';
+        badge6.innerText = `Faltan ${Math.max(0, 6 - totalServicios)} sellos`;
+        btn6.onclick = null;
+      } else if (codigo6) {
+        btn6.disabled = false;
+        btn6.className = 'btn-recompensa disponible';
+        badge6.innerText = `🎟️ ${codigo6}`;
+        btn6.onclick = () => mostrarModalCodigo(codigo6, 6);
+      } else if (canjeado6) {
+        btn6.disabled = true;
+        btn6.className = 'btn-recompensa canjeado';
+        badge6.innerText = '✅ Canjeado';
+        btn6.onclick = null;
+      } else {
+        btn6.disabled = false;
+        btn6.className = 'btn-recompensa disponible';
+        badge6.innerText = '¡Canjear Ahora!';
+        btn6.onclick = () => ejecutarCanje(6);
+      }
+
+      const btn12 = document.getElementById('btn-recompensa-12');
+      const badge12 = document.getElementById('badge-rec-12');
+
+      if (totalServicios < 12) {
+        btn12.disabled = true;
+        btn12.className = 'btn-recompensa';
+        badge12.innerText = `Faltan ${Math.max(0, 12 - totalServicios)} sellos`;
+        btn12.onclick = null;
+      } else if (codigo12) {
+        btn12.disabled = false;
+        btn12.className = 'btn-recompensa disponible';
+        badge12.innerText = `🎟️ ${codigo12}`;
+        btn12.onclick = () => mostrarModalCodigo(codigo12, 12);
+      } else if (canjeado12) {
+        btn12.disabled = true;
+        btn12.className = 'btn-recompensa canjeado';
+        badge12.innerText = '✅ Canjeado';
+        btn12.onclick = null;
+      } else {
+        btn12.disabled = false;
+        btn12.className = 'btn-recompensa disponible';
+        badge12.innerText = '¡Canjear Ahora!';
+        btn12.onclick = () => ejecutarCanje(12);
+      }
+    }
+
+    function ejecutarCanje(nivel) {
+      const telInput = document.getElementById('input-tel');
+      if (!usuarioTelefonoActivo && telInput) {
+        usuarioTelefonoActivo = telInput.value.trim();
+      }
+      if (!usuarioTelefonoActivo) return;
+
+      Swal.fire({
+        title: '¿Confirmar Canje VIP?',
+        html: `¿Deseas activar tu recompensa por alcanzar los <b>${nivel} sellos</b>?<br><br><small style="color: #aaa;">Se generará tu <b>código único de validación</b> para presentar en caja en tu próximo corte de cabello.</small>`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#d4af37',
+        cancelButtonColor: '#334155',
+        confirmButtonText: 'Sí, Obtener Código',
+        cancelButtonText: 'Cancelar',
+        background: '#161922',
+        color: '#ffffff'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire({
+            title: 'Generando código...',
+            text: 'Registrando tu canje en el sistema YOLO VIP',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); },
+            background: '#161922',
+            color: '#ffffff'
+          });
+
+          BackendBridge.apiCanjearRecompensa(usuarioTelefonoActivo, nivel, function(res) {
+            if (res && res.exito) {
+              const cod = res.codigo || 'VIP-ACTIVO';
+              Swal.fire({
+                title: '¡Recompensa Activada! 🎉',
+                html: `
+                  <div style="text-align: center; margin-top: 10px;">
+                    <p style="font-size: 14px; color: #ddd; margin-bottom: 8px;">
+                      Has activado tu <b>${nivel === 6 ? '50% de Descuento en Corte' : 'Corte 100% GRATIS'}</b>.
+                    </p>
+                    <div onclick="copiarTexto('${cod}', 'Código copiado')" style="cursor:pointer; font-family:'JetBrains Mono',monospace; font-size: 28px; font-weight: 800; letter-spacing: 4px; color: #f5db8b; background: #07080b; padding: 14px; border-radius: 10px; border: 2px dashed #d4af37; margin: 14px 0;">
+                      ${cod}
+                    </div>
+                    <p style="font-size: 13px; color: #bbb; line-height: 1.4;">
+                      💈 <b>Presenta este código a tu barbero en caja</b> al momento de tu corte de cabello.
+                    </p>
+                  </div>
+                `,
+                icon: 'success',
+                confirmButtonColor: '#d4af37',
+                confirmButtonText: '¡Entendido!',
+                background: '#161922',
+                color: '#ffffff'
+              }).then(() => consultar());
+            } else {
+              Swal.fire({
+                title: 'Atención',
+                text: (res && res.mensaje) ? res.mensaje : 'No se pudo procesar el canje.',
+                icon: 'error',
+                confirmButtonColor: '#d4af37',
+                background: '#161922',
+                color: '#ffffff'
+              });
+            }
+          }, function(err) {
+            Swal.fire({
+              title: 'Error',
+              text: 'Ocurrió un fallo de conexión: ' + (err.message || err),
+              icon: 'error',
+              confirmButtonColor: '#d4af37',
+              background: '#161922',
+              color: '#ffffff'
+            });
+          });
+        }
+      });
+    }
+
+    function construirTarjeta(nombre, puntos) {
+      switchView('view-tarjeta');
+      switchDashboardTab('tarjeta');
+      document.getElementById('vip-name').innerText = '¡Hola, ' + nombre + '!';
+      const pts = Math.min(12, Math.max(0, Number(puntos || 0)));
+      document.getElementById('vip-counter-label').innerText = `${pts} / 12 Sellos`;
+      document.getElementById('vip-progress-bar').style.width = `${Math.round((pts / 12) * 100)}%`;
+
+      const container = document.getElementById('stamps-container');
+      container.innerHTML = '';
+
+      for (let i = 1; i <= 12; i++) {
+        const spot = document.createElement('div');
+        spot.className = 'stamp-spot' + ((i === 6 || i === 12) ? ' milestone' : '');
+        if (i === 6 && i > pts) {
+          spot.innerHTML = '<span style="font-size:10px; color:#f5db8b; font-weight:800;">50%</span>';
+        } else if (i === 12 && i > pts) {
+          spot.innerHTML = '<i class="fa-solid fa-crown" style="font-size:13px; color:#f5db8b;"></i>';
+        } else {
+          spot.innerText = i;
+        }
+        container.appendChild(spot);
+
+        if (i <= pts) {
+          setTimeout(() => {
+            spot.classList.add('active');
+            spot.innerHTML = (i === 12) ? '<i class="fa-solid fa-crown"></i>' : '<i class="fa-solid fa-scissors"></i>';
+            if (i === 12) spot.classList.add('crown');
+          }, i * 75);
+        }
+      }
+
+      const status = document.getElementById('vip-status');
+      status.style.background = 'rgba(212, 175, 55, 0.1)';
+      status.style.color = 'var(--gold-light)';
+
+      if (pts < 6) {
+        status.innerHTML = `✨ Te faltan <b>${6 - pts} sellos</b> para desbloquear tu <b>50% de Descuento</b> en corte.`;
+      } else if (pts === 6) {
+        status.innerHTML = '⭐ ¡FELICIDADES! TIENES TU 50% DE DESCUENTO DISPONIBLE';
+        status.style.color = '#34d399';
+      } else if (pts < 12) {
+        status.innerHTML = `🔥 Te faltan solo <b>${12 - pts} sellos</b> para tu <b>Corte 100% GRATIS</b>.`;
+      } else {
+        status.innerHTML = '🏆 ¡TARJETA VIP COMPLETADA! CORTE 100% GRATIS DISPONIBLE';
+        status.style.background = 'linear-gradient(135deg, var(--gold-light), var(--gold))';
+        status.style.color = '#050608';
+      }
+    }
+
+    function consultar() {
+      const tel = document.getElementById('input-tel').value.trim();
+      if (!tel) {
+        Swal.fire({ icon: 'warning', title: 'Ingresa tu teléfono', text: 'Por favor escribe tu número de teléfono de 8 dígitos.', confirmButtonColor: '#d4af37', background: '#161922', color: '#fff' });
+        return;
+      }
+      usuarioTelefonoActivo = tel;
+      toggleLoader('consultar', true, 'Verificando...');
+
+      BackendBridge.buscarPuntos(tel, res => {
+        toggleLoader('consultar', false);
+        if (res && res.existe) {
+          nombreCompletoUsuario = res.nombre;
+          construirTarjeta(nombreCompletoUsuario, res.puntos);
+          actualizarBotonesRecompensas(
+            res.puntos || 0,
+            res.canjeado6 || false,
+            res.canjeado12 || false,
+            res.codigo6 || null,
+            res.codigo12 || null
+          );
+          switchView('view-tarjeta');
+        } else {
+          switchView('view-registro');
+        }
+      }, () => {
+        toggleLoader('consultar', false);
+      });
+    }
+
+    function registrar() {
+      const tel = document.getElementById('input-tel').value.trim();
+      const nombre = document.getElementById('reg-nombre').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const fechaNac = document.getElementById('reg-fecha').value.trim();
+      const sucursal = document.getElementById('reg-sucursal').value.trim();
+
+      if (!nombre || !email || !fechaNac || !sucursal) {
+        Swal.fire({ icon: 'warning', title: 'Campos requeridos', text: '⚠️ Por favor completa todos los campos para activar tu Tarjeta VIP.', confirmButtonColor: '#d4af37', background: '#161922', color: '#fff' });
+        return;
+      }
+      const datos = { telefono: tel, nombre, email, fechaNac, sucursal };
+
+      toggleLoader('registrar', true, 'Creando Tarjeta...');
+      BackendBridge.registrarClienteCompleto(datos, res => {
+        toggleLoader('registrar', false);
+        nombreCompletoUsuario = (res && res.nombre) ? res.nombre : nombre;
+        const pts = (res && res.puntos) ? res.puntos : 1;
+        construirTarjeta(nombreCompletoUsuario, pts);
+        actualizarBotonesRecompensas(pts, false, false, null, null);
+      }, () => {
+        toggleLoader('registrar', false);
+      });
+    }
+
+    // ============================================================================
+    // RESERVAS Y GESTIÓN DE CITAS
+    // ============================================================================
+    function actualizarPrecio() {
+      const select = document.getElementById('res-servicio');
+      const display = document.getElementById('display-monto');
+      const valor = document.getElementById('valor-servicio');
+      const selectedOption = select.options[select.selectedIndex];
+      if (selectedOption && selectedOption.value) {
+        const precio = selectedOption.getAttribute('data-precio');
+        valor.innerText = 'C$' + Number(precio).toLocaleString('es-NI');
+        display.classList.remove('hidden');
+        display.classList.add('fade-in');
+      }
+    }
+
+    function actualizarHorarios() {
+      const fechaInput = document.getElementById('res-fecha').value;
+      const sucursalInput = document.getElementById('res-sucursal').value;
+      const contenedor = document.getElementById('horarios-container');
+      if (!fechaInput || !sucursalInput) return;
+      contenedor.innerHTML = '<div class="loader-gold" style="grid-column: 1 / -1;"></div>';
+
+      BackendBridge.obtenerHorariosDisponibles(fechaInput, sucursalInput, horariosDisponibles => {
+        contenedor.innerHTML = '';
+        if (!horariosDisponibles || horariosDisponibles.length === 0) {
+          contenedor.innerHTML = '<p style="grid-column: 1 / -1; font-size: 13px; color: var(--text-muted); text-align: center; margin: 10px 0;">No hay horarios disponibles para esta fecha.</p>';
+          return;
+        }
+        horariosDisponibles.forEach(h => {
+          const btn = document.createElement('div');
+          btn.className = 'slot-btn fade-in';
+          btn.innerText = h.hora;
+          if (h.disponible) {
+            btn.onclick = function() {
+              document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+              this.classList.add('selected');
+              horaSeleccionada = h.hora;
+            };
+          } else {
+            btn.style.textDecoration = 'line-through';
+            btn.style.opacity = '0.35';
+            btn.style.cursor = 'not-allowed';
+          }
+          contenedor.appendChild(btn);
+        });
+      });
+    }
+
+    function confirmarReserva() {
+      const sucursal = document.getElementById('res-sucursal').value;
+      const selectServicio = document.getElementById('res-servicio');
+      const servicio = selectServicio.value;
+      const precioLabel = document.getElementById('valor-servicio').innerText;
+      const montoFinal = precioLabel.replace(/[^\d]/g, '');
+      const fecha = document.getElementById('res-fecha').value;
+      const comprobante = document.getElementById('res-comprobante').value.trim();
+      const tel = document.getElementById('input-tel').value.trim();
+
+      if (!sucursal || !servicio || !fecha || !horaSeleccionada || !comprobante) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Campos incompletos',
+          text: '⚠️ Por favor selecciona sucursal, servicio, fecha, horario y número de comprobante.',
+          confirmButtonColor: '#d4af37',
+          background: '#161922',
+          color: '#fff'
+        });
+        return;
+      }
+
+      const datosCita = {
+        telefono: tel,
+        nombre: nombreCompletoUsuario,
+        fecha,
+        hora: horaSeleccionada,
+        sucursal,
+        servicio,
+        monto: montoFinal,
+        referencia: comprobante
+      };
+
+      toggleLoader('confirmar-cita', true, 'Enviando Solicitud...');
+
+      BackendBridge.guardarCitaYNotificar(datosCita, res => {
+        toggleLoader('confirmar-cita', false);
+        if (res && res.success) {
+          Swal.fire({
+            icon: 'success',
+            title: '¡Reserva VIP Enviada!',
+            html: '<p style="font-size: 15px; line-height:1.5; color:#ddd;">La Administración de <b>Barbería YOLO</b> verificará tu comprobante.<br><br>Puedes consultar el estado de tu reserva en la pestaña <b>Mis Citas</b>. Te rogamos puntualidad (tolerancia máxima de 15 minutos).</p>',
+            confirmButtonColor: '#d4af37',
+            confirmButtonText: 'Excelente',
+            background: '#161922',
+            color: '#fff'
+          });
+
+          document.getElementById('res-sucursal').value = '';
+          document.getElementById('res-servicio').value = '';
+          document.getElementById('res-fecha').value = '';
+          document.getElementById('res-comprobante').value = '';
+          document.getElementById('display-monto').classList.add('hidden');
+          horaSeleccionada = '';
+          switchDashboardTab('tarjeta');
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error al agendar',
+            text: '❌ ' + (res && res.error ? res.error : 'No se pudo procesar la reserva.'),
+            confirmButtonColor: '#d4af37',
+            background: '#161922',
+            color: '#fff'
+          });
+        }
+      });
+    }
+
+    function cargarCitasUsuario() {
+      const tel = document.getElementById('input-tel').value.trim();
+      const contenedor = document.getElementById('citas-lista-dinamica');
+      contenedor.innerHTML = '<div class="loader-gold"></div>';
+
+      BackendBridge.obtenerCitasPorTelefono(tel, citas => {
+        contenedor.innerHTML = '';
+        if (!citas || citas.length === 0) {
+          contenedor.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:18px;">No tienes citas agendadas actualmente.</p>';
+          return;
+        }
+
+        citas.forEach(cita => {
+          const card = document.createElement('div');
+          card.className = 'cita-item-card fade-in';
+          const isConf = String(cita.estado || '').toLowerCase() === 'confirmada';
+          card.innerHTML = `
+            <div class="cita-row-header">
+              <span style="font-size:13px; font-weight:800; color:var(--gold-light);"><i class="fa-regular fa-clock"></i> ${cita.hora}</span>
+              <span class="cita-tag-estado ${isConf ? 'confirmada' : 'pendiente'}">${cita.estado}</span>
+            </div>
+            <p style="margin:4px 0; font-size:14px; font-weight:700; color:#fff;">${cita.servicio}</p>
+            <p style="margin:3px 0; font-size:12px; color:var(--text-muted);"><i class="fa-solid fa-shop" style="color:var(--gold);"></i> Sucursal: ${cita.sucursal}</p>
+            <p style="margin:3px 0; font-size:12px; color:var(--text-muted);"><i class="fa-solid fa-calendar-day" style="color:var(--gold);"></i> Fecha: ${cita.fecha}</p>
+            <div class="cita-actions-panel">
+              <button class="btn-action-cita reajustar" onclick="solicitarReagendar('${cita.id}', '${cita.sucursal}')">Reagendar</button>
+              <button class="btn-action-cita cancelar" onclick="solicitarCancelar('${cita.id}')">Cancelar</button>
+            </div>
+          `;
+          contenedor.appendChild(card);
+        });
+      });
+    }
+
+    function solicitarReagendar(citaId, sucursal) {
+      Swal.fire({
+        icon: 'info',
+        title: 'Reagendar Cita',
+        text: 'Te llevaremos a la pestaña de Reserva para que elijas tu nuevo horario.',
+        confirmButtonColor: '#d4af37',
+        background: '#161922',
+        color: '#fff'
+      }).then(() => {
+        document.getElementById('res-sucursal').value = sucursal;
+        switchDashboardTab('reservas');
+        actualizarHorarios();
+      });
+    }
+
+    function solicitarCancelar(citaId) {
+      Swal.fire({
+        title: '¿Cancelar reserva?',
+        text: '¿Estás seguro de que deseas cancelar esta reserva?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d4af37',
+        cancelButtonColor: '#ef4444',
+        confirmButtonText: 'Sí, cancelar',
+        cancelButtonText: 'No, mantener',
+        background: '#161922',
+        color: '#fff'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          const tel = document.getElementById('input-tel').value.trim();
+          BackendBridge.procesarCancelacionCita(citaId, tel, res => {
+            if (res && res.success) {
+              Swal.fire({ icon: 'success', title: '¡Cancelada!', text: '✅ Solicitud de cancelación procesada.', confirmButtonColor: '#d4af37', background: '#161922', color: '#fff' });
+              cargarCitasUsuario();
+            } else {
+              Swal.fire({ icon: 'error', title: 'Error', text: '❌ No se pudo procesar la cancelación.', confirmButtonColor: '#d4af37', background: '#161922', color: '#fff' });
+            }
+          });
+        }
+      });
+    }
+
+    function toggleLoader(id, show, customText) {
+      const span = document.getElementById('txt-' + id);
+      const loader = document.getElementById('load-' + id);
+      if (show) {
+        if (span) span.innerText = customText || 'Cargando...';
+        if (loader) loader.classList.remove('hidden');
+        if (id === 'confirmar-cita') document.getElementById('btn-cancelar-solicitud').classList.remove('hidden');
+      } else {
+        if (id === 'consultar') span.innerText = 'Ingresar a mi Cuenta VIP';
+        else if (id === 'registrar') span.innerText = 'Obtener mi TARJETA VIP';
+        else if (id === 'confirmar-cita') {
+          span.innerText = 'Confirmar Mi Reserva VIP';
+          document.getElementById('btn-cancelar-solicitud').classList.add('hidden');
+        }
+        if (loader) loader.classList.add('hidden');
+      }
+    }
+
+    function cancelarSolicitud() {
+      toggleLoader('confirmar-cita', false);
+      Swal.fire({ icon: 'info', title: 'Cancelada', text: 'Solicitud cancelada.', confirmButtonColor: '#d4af37', background: '#161922', color: '#fff' });
+    }
+
+    function salir() {
+      document.getElementById('input-tel').value = '';
+      usuarioTelefonoActivo = '';
+      nombreCompletoUsuario = '';
+      switchView('view-login');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      actualizarEstadoHorarioNicaragua();
+      setInterval(actualizarEstadoHorarioNicaragua, 30000);
+      renderCatalog('vip');
+      const fechaEl = document.getElementById('res-fecha');
+      if (fechaEl) fechaEl.setAttribute('min', new Date().toISOString().split('T')[0]);
+    });
+  </script>
+</body>
+</html>
